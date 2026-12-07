@@ -1,9 +1,19 @@
 {
   "//": "專案層 MCP 設定。用 Claude Code 打開這個資料夾時會問你是否啟用；啟用後輸入 /mcp 應該看到 chrome-devtools。它讓 AI 能自己打開 http://localhost:5180、操作遊戲、讀 console、截圖。",
+  "//故障排除": "用不了時依序檢查：1. 終端機執行 node -v、npx -v，沒有版本號就先安裝 Node.js；2. 電腦要裝 Google Chrome；3. 在 Claude Code 輸入 /mcp 看 chrome-devtools 的狀態，沒啟用就在那裡啟用；4. 第一次啟動要下載套件，需要網路，會比較慢；5. 要更新版本時，改下面 args 裡的版本號。",
   "mcpServers": {
     "chrome-devtools": {
+      "type": "stdio",
       "command": "npx",
-      "args": ["chrome-devtools-mcp@latest"]
+      "args": ["-y", "chrome-devtools-mcp@1.15.0", "--isolated"]
+    },
+    "memory": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.2.3"],
+      "env": {
+        "MEMORY_FILE_PATH": "${USERPROFILE}/.claude-memory/gyoza-memory.jsonl"
+      }
     }
   }
 }
